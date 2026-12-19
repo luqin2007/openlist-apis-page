@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "openlist-apis-page",
+  "main": "src/cfapp.ts",
+  "compatibility_date": "2025-05-25",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "vars": {
+    "MAIN_URLS": "api.example.com",
+    "PROXY_API": "gts.example.com",
+    "onedrive_uid": "*****************************",
+    "onedrive_key": "*****************************",
+    "alicloud_uid": "*****************************",
+    "alicloud_key": "*****************************",
+    "baiduyun_uid": "124406215",
+    "baiduyun_key": "SJfKmxgon9PzwAKBbZI622kLaehld0fb",
+    "baiduyun_ext": "Foaa0T4S4dq3qlBuc1TfiSKDjoDen6V4",
+    "cloud115_uid": "*****************************",
+    "cloud115_key": "*****************************",
+    "googleui_uid": "*****************************",
+    "googleui_key": "*****************************",
+    "yandexui_uid": "*****************************",
+    "yandexui_key": "*****************************",
+    "dropboxs_uid": "*****************************",
+    "dropboxs_key": "*****************************",
+    "quarkpan_uid": "*****************************",
+    "quarkpan_key": "*****************************",
+    "cloud123_uid": "*****************************",
+    "cloud123_key": "*****************************",
+    "cloud123_url": "*****************************"
+  },
+  "d1_databases": [
+    {
+      "binding": "CUSTOM_DB",
+      "database_name": "openlist-custom-db","database_id": "a66cfae5-a7d9-4198-9a8f-0e1060673139"
+    }
+  ],
+  "build": {
+    "command": "npm run build-web"
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  }
+}

@@ -1,0 +1,5 @@
+# 本地开发 / 一键部署向导使用的 Worker Secrets（复制为 .dev.vars 后填写）
+# 设备令牌管理面板密码
+DEVICE_ADMIN_PASSWORD=
+# GitHub Actions 回写同步状态用的 Bearer Token（随机字符串）
+SYNC_STATUS_TOKEN=

@@ -1,0 +1,50 @@
+{
+  "name": "openlist-apis-page",
+  "scripts": {
+    "dev-js": "tsx watch --include \"public/**\" src/basic.ts",
+    "build-js": "webpack --mode production",
+    "deploy-js": "node dist/bundle.js",
+    "dev-cf": "wrangler dev",
+    "deploy-cf": "wrangler deploy --minify",
+    "dev-eo": "edgeone pages dev",
+    "build-eo": "npm run build-web && edgeone pages build",
+    "deploy-eo": "edgeone pages deploy ./ -n edgeone-hono-app -t ",
+    "cf-typegen": "wrangler types --env-interface CloudflareBindings",
+    "build-web": "cd frontend && npm install --include=dev --no-audit --no-fund && npm run build",
+    "dev-web": "cd frontend && npm run dev"
+  },
+  "dependencies": {
+    "@cloudflare/workers-types": "^4.20250610.0",
+    "@edgeone/ef-types": "^1.0.5",
+    "@google-cloud/local-auth": "^2.1.0",
+    "@hono/node-server": "^1.15.0",
+    "dotenv": "^17.0.1",
+    "edgeone": "^1.0.27",
+    "googleapis": "^105.0.0",
+    "hono": "^4.8.2",
+    "hono-alibaba-cloud-fc3-adapter": "^1.0.2",
+    "http-server": "^14.1.1",
+    "sweetalert2": "^11.6.13"
+  },
+  "devDependencies": {
+    "@serverless-devs/s": "^3.1.10",
+    "@types/node": "^20.11.17",
+    "esbuild": "^0.25.5",
+    "ts-loader": "^9.5.1",
+    "tsx": "^4.7.1",
+    "typescript": "^5.8.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "wrangler": "^4.176.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DEVICE_ADMIN_PASSWORD": {
+        "description": "设备令牌管理面板密码（创建/查看/删除 Token 时需要）"
+      },
+      "SYNC_STATUS_TOKEN": {
+        "description": "GitHub Actions 回写上游同步状态用的 Bearer Token，可生成随机字符串"
+      }
+    }
+  }
+}
